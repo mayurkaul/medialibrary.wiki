@@ -84,3 +84,10 @@ LocalAlbumSet.PATH_IMAGE
 LocalAlbumSet.PATH_VIDEO
 LocalAlbumSet.PATH_ALL
 ```
+
+feed this mPath to the Datamanager to get the root object and fetch the MediaSet object. After that, you can reload the object to get it initialised
+```java
+MediaSet mRootObject = getDataManager().getMediaSet(path);
+mRootObject.reload()
+```
+
