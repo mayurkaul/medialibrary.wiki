@@ -3,7 +3,7 @@
 Extend the main Activity in the following fashion
 
 ```java
-public class DummyActivity extends DataCompatActivity {
+public class DummyActivity extends AppCompatActivity implements MediaDataContext {
     public DummyActivity() {
         super();
     }
@@ -27,6 +27,22 @@ public class DummyActivity extends DataCompatActivity {
     public ImageCacheService getImageCacheService() {
         return null;
     }
+
+    @Override
+    public Context getContext() {
+        return this;
+    }
+
+    @Override
+    public Looper getMainLooper() {
+        return this.getMainLooper();
+    }
+
+    @Override
+    public ContentResolver getContentResolver() {
+        return this.getContentResolver();
+    }
+
 }
 
 ```
